@@ -1,0 +1,109 @@
+{
+  "name": "dsh-sidebar",
+  "displayName": "DSH Sidebar",
+  "description": "Embed DSH Web UI in the right Secondary Sidebar",
+  "version": "0.0.1",
+  "publisher": "dsh-demo",
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "sidebar",
+    "webview"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "dshSidebar.openSidebar",
+        "title": "DSH Sidebar: Focus Sidebar",
+        "icon": "$(sidebar-right)"
+      },
+      {
+        "command": "dshSidebar.reload",
+        "title": "DSH Sidebar: Reload",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "dshSidebar.openInBrowser",
+        "title": "DSH Sidebar: Open in Browser",
+        "icon": "$(globe)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dsh-sidebar",
+          "title": "DSH Sidebar",
+          "icon": "media/icon.png",
+          "when": "!dshSidebar.supportsSecondarySidebar"
+        }
+      ],
+      "secondarySidebar": [
+        {
+          "id": "dsh-sidebar-secondary",
+          "title": "DSH Sidebar",
+          "icon": "media/icon.png",
+          "when": "dshSidebar.supportsSecondarySidebar"
+        }
+      ]
+    },
+    "views": {
+      "dsh-sidebar": [
+        {
+          "id": "dshSidebar.chatView",
+          "type": "webview",
+          "name": "DSH Sidebar (activity bar fallback)"
+        }
+      ],
+      "dsh-sidebar-secondary": [
+        {
+          "id": "dshSidebar.chatViewSecondary",
+          "type": "webview",
+          "name": "DSH Sidebar"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "dshSidebar.reload",
+          "when": "view == dshSidebar.chatView || view == dshSidebar.chatViewSecondary",
+          "group": "navigation@1"
+        },
+        {
+          "command": "dshSidebar.openInBrowser",
+          "when": "view == dshSidebar.chatView || view == dshSidebar.chatViewSecondary",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DSH Sidebar Sidebar",
+      "properties": {
+        "dshSidebar.url": {
+          "type": "string",
+          "default": "http://127.0.0.1:3080",
+          "description": "DSH Web server URL. The sidebar embeds this URL in a narrow-width iframe; DSH Web's responsive layout then shows the compact format."
+        },
+        "dshSidebar.maxWidth": {
+          "type": "number",
+          "default": 430,
+          "minimum": 320,
+          "maximum": 600,
+          "description": "Maximum canvas width in px. Narrower sidebars fill the width; wider sidebars center the narrow canvas."
+        }
+      }
+    }
+  }
+}
