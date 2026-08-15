@@ -8,12 +8,10 @@ renders in its compact layout.
 ## What it does
 
 - Contributes a `DSH Sidebar` view container to the **Secondary Sidebar**
-  on VS Code 1.106+, with an automatic Activity Bar fallback for older
-  versions.
+  (VS Code 1.106+). It does not appear in the left Activity Bar.
 - On load, the extension pings `dshSidebar.url` from the Node side:
   - If the DSH web server is reachable, the webview renders a narrow-width
-    iframe loading the real DSH Web UI. The DSH frontend already adapts to
-    narrow viewports.
+    iframe loading the real DSH Web UI.
   - If the server is not reachable, the webview renders a static
     sidebar-format shell (header / chat / composer / pills) so the layout
     can be reviewed without a running server.
@@ -23,7 +21,7 @@ renders in its compact layout.
 
 ```bash
 npm install -g @vscode/vsce   # only needed to package
-vsce package                   # produces dsh-sidebar-0.0.1.vsix
+vsce package                   # produces dsh-sidebar-0.0.2.vsix
 ```
 
 Install the resulting `.vsix` in VS Code, then open the Secondary Side Bar
@@ -39,14 +37,15 @@ For development, open this folder in VS Code and press `F5`.
   Sidebars narrower than this fill the width; wider sidebars center the
   canvas with side rails.
 
-## Layout approach
+## DSH Web narrow-layout patch
 
-The sidebar viewport itself is already narrow, so the extension:
+The DSH Web toolbar rows (session header actions and the composer row with
+add / permission / model buttons) can overlap at sidebar width. A small
+patch script adds flex wrapping to those rows in the local DSH frontend:
 
-1. Centers a `max-width` canvas in the webview.
-2. Fills it with a 100% height iframe pointing at DSH Web.
-3. Lets DSH Web's own responsive CSS switch into the compact layout.
+```bash
+python3 scripts/patch-dsh-web-wrap.py
+```
 
-No fork of the DSH frontend is required; a production version can reuse
-this shell and add authentication, theme bridging, and keyboard shortcuts
-on top.
+Run it once after installing or updating DSH, then refresh the DSH Web view
+(or restart `dsh web`).

@@ -2,21 +2,8 @@ const vscode = require('vscode');
 const http = require('http');
 const https = require('https');
 
-const VIEW_IDS = ['dshSidebar.chatView', 'dshSidebar.chatViewSecondary'];
+const VIEW_IDS = ['dshSidebar.chatViewSecondary'];
 const DEFAULT_URL = 'http://127.0.0.1:3080';
-
-function versionAtLeast(version, major, minor) {
-  const parts = version.split('.');
-  const vMajor = parseInt(parts[0] || '0', 10);
-  const vMinor = parseInt(parts[1] || '0', 10);
-  if (vMajor > major) {
-    return true;
-  }
-  if (vMajor < major) {
-    return false;
-  }
-  return vMinor >= minor;
-}
 
 function getNonce() {
   let text = '';
@@ -245,14 +232,10 @@ class DshSidebarProvider {
 }
 
 function activate(context) {
-  const supportsSecondarySidebar = versionAtLeast(vscode.version, 1, 106);
-  vscode.commands.executeCommand('setContext', 'dshSidebar.supportsSecondarySidebar', supportsSecondarySidebar);
-
   const provider = new DshSidebarProvider();
 
   context.subscriptions.push(
     vscode.window.registerWebviewViewProvider(VIEW_IDS[0], provider, { webviewOptions: { retainContextWhenHidden: true } }),
-    vscode.window.registerWebviewViewProvider(VIEW_IDS[1], provider, { webviewOptions: { retainContextWhenHidden: true } }),
     vscode.commands.registerCommand('dshSidebar.reload', () => provider.render()),
     vscode.commands.registerCommand('dshSidebar.openSidebar', async () => {
       await vscode.commands.executeCommand('workbench.view.extension.dsh-sidebar-secondary');

@@ -2,12 +2,12 @@
   "name": "dsh-sidebar",
   "displayName": "DSH Sidebar",
   "description": "Embed DSH Web UI in the right Secondary Sidebar",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "dsh-demo",
   "icon": "media/icon.png",
   "license": "MIT",
   "engines": {
-    "vscode": "^1.90.0"
+    "vscode": "^1.106.0"
   },
   "categories": [
     "Other"
@@ -41,31 +41,15 @@
       }
     ],
     "viewsContainers": {
-      "activitybar": [
-        {
-          "id": "dsh-sidebar",
-          "title": "DSH Sidebar",
-          "icon": "media/icon.png",
-          "when": "!dshSidebar.supportsSecondarySidebar"
-        }
-      ],
       "secondarySidebar": [
         {
           "id": "dsh-sidebar-secondary",
           "title": "DSH Sidebar",
-          "icon": "media/icon.png",
-          "when": "dshSidebar.supportsSecondarySidebar"
+          "icon": "media/icon.png"
         }
       ]
     },
     "views": {
-      "dsh-sidebar": [
-        {
-          "id": "dshSidebar.chatView",
-          "type": "webview",
-          "name": "DSH Sidebar (activity bar fallback)"
-        }
-      ],
       "dsh-sidebar-secondary": [
         {
           "id": "dshSidebar.chatViewSecondary",
@@ -78,18 +62,18 @@
       "view/title": [
         {
           "command": "dshSidebar.reload",
-          "when": "view == dshSidebar.chatView || view == dshSidebar.chatViewSecondary",
+          "when": "view == dshSidebar.chatViewSecondary",
           "group": "navigation@1"
         },
         {
           "command": "dshSidebar.openInBrowser",
-          "when": "view == dshSidebar.chatView || view == dshSidebar.chatViewSecondary",
+          "when": "view == dshSidebar.chatViewSecondary",
           "group": "navigation@2"
         }
       ]
     },
     "configuration": {
-      "title": "DSH Sidebar Sidebar",
+      "title": "DSH Sidebar",
       "properties": {
         "dshSidebar.url": {
           "type": "string",

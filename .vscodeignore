@@ -1,6 +1,7 @@
 .vscode
+.git
+.gitignore
 node_modules
 *.vsix
-pkgtest.txt
-test.txt
-media/icon.svg
+**/__pycache__
+.DS_Store
